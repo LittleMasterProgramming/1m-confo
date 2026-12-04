@@ -216,11 +216,30 @@
     }
     .arch-badge::before { content: "◆"; font-size: 0.56rem; color: #fff; }
 
-    /* Marquee Ticker */
-    .cf-mq { overflow: hidden; white-space: nowrap; padding: 0.9rem 0; border-block: 1px solid rgba(255,255,255,0.12); position: relative; z-index: 10; }
-    .cf-mq-in { display: inline-block; animation: mqScroll 40s linear infinite; font-size: clamp(1.1rem, 2.2vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em; }
-    .cf-mq-in span { margin: 0 1.5rem; }
-    @keyframes mqScroll { to { transform: translateX(-50%); } }
+    /* Marquee Ticker (Full Visibility & Seamless Infinite Loop) */
+    .cf-mq {
+      flex: 0 0 auto; flex-shrink: 0; width: 100%; min-height: 4.5rem;
+      padding: 1.25rem 0; margin: 1.5rem 0 2.5rem; overflow: hidden;
+      position: relative; z-index: 10; background: #000000;
+      border-top: 1px solid #262626; border-bottom: 1px solid #262626;
+      display: flex; align-items: center;
+    }
+    .cf-mq-in {
+      display: flex; align-items: center; width: max-content; flex-shrink: 0;
+      white-space: nowrap; will-change: transform;
+      animation: cfmq 32s linear infinite;
+      line-height: 1.45; padding: 0.25rem 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 800;
+      letter-spacing: -0.02em; color: #ffffff;
+    }
+    .cf-mq:hover .cf-mq-in { animation-play-state: paused; }
+    .cf-mq-set { display: flex; align-items: center; flex-shrink: 0; }
+    .cf-mq-in span { display: inline-block; margin: 0 1.65rem; padding: 0.15rem 0; line-height: 1.45; }
+    .cf-mq-in .cf-out { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9); }
+    @keyframes cfmq {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
 
     /* 3D Rotating 6-Card Carousel */
     .cf-ring { height: 370px; perspective: 1500px; position: relative; margin: 1.5rem auto 0; }
@@ -668,10 +687,32 @@
     </section>
 
     <!-- Marquee Ticker -->
-    <div data-pg="home" class="cf-mq">
+    <div id="cf-feat" data-pg="home" class="cf-mq" aria-label="1M Confo Highlights">
       <div class="cf-mq-in">
-        <span>16:9 Horizontal Grid</span><span class="cf-out">Zero-Storage REC</span><span>Slide Studio</span><span class="cf-out">Kahoot Quizzes</span><span>Code &amp; Math Lab</span><span class="cf-out">1,000+ Scale</span><span>Cold-Call Wheel</span><span class="cf-out">Google Workspace</span>
-        <span>16:9 Horizontal Grid</span><span class="cf-out">Zero-Storage REC</span><span>Slide Studio</span><span class="cf-out">Kahoot Quizzes</span><span>Code &amp; Math Lab</span><span class="cf-out">1,000+ Scale</span><span>Cold-Call Wheel</span><span class="cf-out">Google Workspace</span>
+        <div class="cf-mq-set">
+          <span>HD video</span>
+          <span class="cf-out">Screen sharing</span>
+          <span>Waiting room</span>
+          <span class="cf-out">Polls and Q&amp;A</span>
+          <span>Breakout rooms</span>
+          <span class="cf-out">Zero-Storage Recording</span>
+          <span>Slide Studio</span>
+          <span class="cf-out">Live Quizzes</span>
+          <span>Code &amp; Math Lab</span>
+          <span class="cf-out">1,000+ Horizontal Grid</span>
+        </div>
+        <div class="cf-mq-set" aria-hidden="true">
+          <span>HD video</span>
+          <span class="cf-out">Screen sharing</span>
+          <span>Waiting room</span>
+          <span class="cf-out">Polls and Q&amp;A</span>
+          <span>Breakout rooms</span>
+          <span class="cf-out">Zero-Storage Recording</span>
+          <span>Slide Studio</span>
+          <span class="cf-out">Live Quizzes</span>
+          <span>Code &amp; Math Lab</span>
+          <span class="cf-out">1,000+ Horizontal Grid</span>
+        </div>
       </div>
     </div>
 
