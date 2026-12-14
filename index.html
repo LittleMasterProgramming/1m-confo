@@ -395,7 +395,10 @@
       background: rgba(0,255,65,0.12); border: 1px solid rgba(0,255,65,0.55);
       color: #6dff99; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
     }
-  </style>
+  #stage-grid .h-tile{width:100%;height:100%;min-width:0;min-height:0;max-height:none;aspect-ratio:auto;margin:0}
+#stage-grid video{object-fit:contain}
+.h-tile .ac{display:none!important;flex-wrap:wrap;justify-content:end;left:8px;z-index:2}.h-tile:hover .ac{display:flex!important}
+</style>
 </head>
 <body class="bg-black text-white select-none h-screen flex flex-col">
 
@@ -699,7 +702,7 @@
           <span>Slide Studio</span>
           <span class="cf-out">Live Quizzes</span>
           <span>Code &amp; Math Lab</span>
-          <span class="cf-out">1,000+ Horizontal Grid</span>
+          <span class="cf-out">25-per-page Gallery</span>
         </div>
         <div class="cf-mq-set" aria-hidden="true">
           <span>HD video</span>
@@ -711,7 +714,7 @@
           <span>Slide Studio</span>
           <span class="cf-out">Live Quizzes</span>
           <span>Code &amp; Math Lab</span>
-          <span class="cf-out">1,000+ Horizontal Grid</span>
+          <span class="cf-out">25-per-page Gallery</span>
         </div>
       </div>
     </div>
@@ -761,7 +764,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-white/10">
-            <tr><td class="p-3.5 font-semibold">Strictly Horizontal 16:9 Paginated Grid (1,000+)</td><td class="p-3.5 font-bold">✓ 9/16/25 + Filmstrip at 60 FPS</td><td class="p-3.5 text-[#a3a3a3]">Vertical squishing / freezes</td></tr>
+            <tr><td class="p-3.5 font-semibold">Strictly Horizontal 16:9 Paginated Grid</td><td class="p-3.5 font-bold">✓ 9/16/25 + Filmstrip at 60 FPS</td><td class="p-3.5 text-[#a3a3a3]">Vertical squishing / freezes</td></tr>
             <tr><td class="p-3.5 font-semibold">Zero-Storage Direct-Download REC (.webm)</td><td class="p-3.5 font-bold">✓ Local RAM → Direct Download</td><td class="p-3.5 text-[#a3a3a3]">Paid cloud storage add-on</td></tr>
             <tr><td class="p-3.5 font-semibold">Slide Deck Studio + Live Laser Pointer</td><td class="p-3.5 font-bold">✓ Native + Custom Image Upload</td><td class="p-3.5 text-[#a3a3a3]">Requires external screen share</td></tr>
             <tr><td class="p-3.5 font-semibold">Kahoot-Style Live Quiz &amp; CSV Leaderboard</td><td class="p-3.5 font-bold">✓ Built-In Timed Speed Scoring</td><td class="p-3.5 text-[#a3a3a3]">Separate paid tool</td></tr>
@@ -850,7 +853,6 @@
         <div class="cf-card p-6"><b class="text-sm block mb-1.5">Synced Code &amp; Math Lab</b><p class="text-[#a3a3a3]">Live HTML/JS editor with sandboxed preview runner plus formatted math equation display.</p></div>
         <div class="cf-card p-6"><b class="text-sm block mb-1.5">30s Roll Call Pulse</b><p class="text-[#a3a3a3]">Instant attendance verification modal logged directly into Attendance &amp; Google Sheets.</p></div>
         <div class="cf-card p-6"><b class="text-sm block mb-1.5">Cold-Call Spinner Wheel</b><p class="text-[#a3a3a3]">Animated monochrome canvas wheel populated from live participants with audio fanfare.</p></div>
-        <div class="cf-card p-6"><b class="text-sm block mb-1.5">1,000+ Virtual Crowd Test</b><p class="text-[#a3a3a3]">Horizontal paginated 9/16/25-tile grid keeps massive lectures running at 60 FPS.</p></div>
       </div>
     </section>
 
@@ -1004,15 +1006,11 @@
           <div class="flex items-center justify-between flex-wrap gap-2 px-1 text-[11px] shrink-0">
             <div class="flex items-center gap-1.5">
               <button id="btn-filmstrip" class="cf-btn g xs" onclick="toggleFilmstrip()">Filmstrip Mode</button>
-              <button class="cf-btn g xs" onclick="openSimulateCrowdModal()">Crowd Test (+1,000)</button>
             </div>
             <div id="grid-pager" class="hidden items-center gap-1.5">
               <button class="cf-btn g xs" onclick="stepGridPage(-1)">← Prev</button>
               <span id="grid-page-lbl" class="num text-[#a3a3a3] px-1">Page 1 / 1</span>
               <button class="cf-btn g xs" onclick="stepGridPage(1)">Next →</button>
-              <button class="cf-btn g xs" onclick="setPageSize(9)">9</button>
-              <button class="cf-btn g xs" onclick="setPageSize(16)">16</button>
-              <button class="cf-btn g xs" onclick="setPageSize(25)">25</button>
             </div>
           </div>
           <!-- Strictly Horizontal Video Container -->
@@ -2225,7 +2223,7 @@
       c.addEventListener('pointerdown', e => {
         if (state.perms.wbLocked && state.role === 'participant') return toast('Whiteboard locked by host');
         const r = c.getBoundingClientRect(); wbX = (e.clientX-r.left)/c.width; wbY = (e.clientY-r.top)/c.height;
-        if (wbTool === 'text') { const op = { tool:'text', x0:wbX, y0:wbY, x1:wbX, y1:wbY, color:window.wbColor, size:3, text:'Key Note' }; wbHistory.push(op); redrawWb(); broadcastRoom({ type:'wb', op }); return; }
+        if (wbTool === 'text') { const op = { tool:'text', x0:wbX, y0:wbY, x1:wbX, y1:wbY, color:window.wbColor, size:3, text:prompt('Text to add')||' ' }; wbHistory.push(op); redrawWb(); broadcastRoom({ type:'wb', op }); return; }
         wbDown = true;
       });
       c.addEventListener('pointermove', e => {
@@ -2814,11 +2812,96 @@ renderTilesInto=(grid,list)=>{
     t.querySelector('.av').textContent=s&&!off?'':(p.name||'G').slice(0,2).toUpperCase();
     t.querySelector('.nm').textContent=(p.hand?'✋ ':'')+(p.muted?'🔇 ':'🎙️ ')+p.name+(p.uid===meta.host?' (host)':roles[p.uid]?' (co-host)':'');
     const ac=t.querySelector('.ac'), show=!p.isLocal&&p.uid&&isMod(me().uid), sig=show?'1':'';
-    if(ac.dataset.s!==sig){ ac.dataset.s=sig; ac.innerHTML=show?[['mute','Mute'],['cohost','Co-host'],['host','Make host'],['remove','Remove']].map(([a,l])=>`<button class="cf-btn g xs" onclick="cfAct('${id}','${a}')">${l}</button>`).join(''):''; }
+    if(ac.dataset.s!==sig){ ac.dataset.s=sig; ac.innerHTML=show?[['mute','Mute'],['ask','Ask to unmute'],['rename','Rename'],['cohost','Co-host'],['host','Make host'],['remove','Remove']].map(([a,l])=>`<button class="cf-btn g xs" onclick="cfAct('${id}','${a}')">${l}</button>`).join(''):''; }
     return t;
   });
   if(els.some((e,i)=>grid.children[i]!==e)||grid.children.length!==els.length) grid.replaceChildren(...els);
   els.forEach(e=>e.querySelector('video').play().catch(()=>{}));
+};
+/* ===== ZOOM-STYLE CONTROLS ===== */
+const DEF={share:false,unmute:true,camera:true,hand:true,rename:true,wb:false,chat:true};
+const LABEL={share:'Share screen',unmute:'Unmute themselves',camera:'Turn on camera',hand:'Raise hand',rename:'Rename themselves',wb:'Draw on whiteboard',chat:'Chat'};
+let perms={...DEF}, wbMap={}, mine=[];
+const mod=()=>!!me()&&isMod(me().uid);
+const can=k=>mod()||perms[k]||(toast('The host has not allowed this: '+LABEL[k].toLowerCase()),false);
+
+const paint=()=>{ [['btn-mic',!state.micMuted,'mic','Mic'],['btn-cam',!state.camOff,'video','Video']].forEach(([id,isOn,icon,name])=>{
+  const b=$('#'+id); b.style.cssText=`background:${isOn?'#16a34a':'#dc2626'};color:#fff`; b.classList.remove('bg-red-600');
+  b.innerHTML=`<i data-lucide="${icon}${isOn?'':'-off'}"></i><span class="text-[10px] ml-1">${name} ${isOn?'on':'off'}</span>`; });
+  window.lucide?.createIcons(); };
+const media=applyMedia; applyMedia=()=>{ media(); paint(); };
+window.toggleMic=()=>{ if(state.micMuted&&!can('unmute'))return; state.micMuted=!state.micMuted; applyMedia(); };
+window.toggleCam=()=>{ if(state.camOff&&!can('camera'))return; state.camOff=!state.camOff; applyMedia(); };
+const hand=window.toggleHand; window.toggleHand=()=>{ if(state.handRaised||can('hand')) hand(); };
+const chat=window.sendChatMessage; window.sendChatMessage=()=>{ if(can('chat')) chat(); };
+const share=window.toggleScreenShare; window.toggleScreenShare=()=>{ if(state.screenSharing||can('share')) return share(); };
+window.hostMuteAll=()=>{ ref('perms/unmute').set(false); broadcastRoom({type:'mute-all'}); toast('Everyone muted'); };
+window.hostUnlockMics=()=>ref('perms/unmute').set(true);
+
+/* Gallery: up to 25 per page, never overlapping */
+updateVideoGridLayout=()=>{
+  const g=$('#stage-grid'); if(!g)return;
+  const all=[{peerId:'local',uid:me()?.uid,name:state.name,muted:state.micMuted,hand:state.handRaised,isLocal:true},...state.peers.values()];
+  const pages=Math.ceil(all.length/25); state.gridPage=Math.max(0,Math.min(state.gridPage,pages-1));
+  const list=state.stageMode==='spotlight'?[all.find(p=>p.peerId===state.spotlightId)||all[0]]:all.slice(state.gridPage*25,state.gridPage*25+25);
+  const n=list.length, cols=innerWidth<innerHeight&&n<4?1:Math.ceil(Math.sqrt(n));
+  $('#call-count').textContent=all.length;
+  g.className='flex-1 min-h-0';
+  g.style.cssText=`display:grid;gap:6px;grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${Math.ceil(n/cols)},minmax(0,1fr))`;
+  $('#grid-pager').classList.toggle('hidden',pages<2); $('#grid-pager').classList.toggle('flex',pages>1);
+  $('#grid-page-lbl').textContent=`Page ${state.gridPage+1} of ${pages}`;
+  renderTilesInto(g,list);
+};
+addEventListener('resize',()=>{ if(state.inCall){ updateVideoGridLayout(); if(state.stageMode==='whiteboard') resizeWb(); } });
+
+/* Share menu, host permissions, rename */
+window.openShareMenu=()=>{
+  if(state.screenSharing) return stopScreenShare();
+  if(!mod()&&!perms.share&&!perms.wb) return can('share');
+  openModal(`<div class="glass-panel rounded-3xl p-5 max-w-sm w-full space-y-2 text-sm"><h3 class="font-bold">Share</h3>
+   <button class="cf-btn w-full" onclick="closeModal();toggleScreenShare()">Screen, window or browser tab</button>
+   <button class="cf-btn g w-full" onclick="closeModal();setStageMode('whiteboard')">Whiteboard</button>
+   <button class="cf-btn g w-full" onclick="closeModal()">Cancel</button></div>`);
+};
+window.cfPerm=(k,v)=>ref('perms/'+k).set(v).catch(()=>toast('Only hosts can change this'));
+window.cfRename=()=>{ if(!can('rename'))return; const n=prompt('Your name',state.name)?.trim(); if(n){ state.name=n.slice(0,40); push(); updateVideoGridLayout(); renderRoster(); } };
+window.openSecurity=()=>openModal(`<div class="glass-panel rounded-3xl p-5 max-w-sm w-full space-y-2 text-sm"><h3 class="font-bold">${mod()?'Allow participants to':'Options'}</h3>
+  ${mod()?Object.keys(DEF).map(k=>`<label class="flex justify-between"><span>${LABEL[k]}</span><input type="checkbox" ${perms[k]?'checked':''} onchange="cfPerm('${k}',this.checked)"></label>`).join('')+'<button class="cf-btn danger w-full" onclick="hostMuteAll()">Mute all</button>':''}
+  <button class="cf-btn g w-full" onclick="closeModal();cfRename()">Rename myself</button><button class="cf-btn g w-full" onclick="closeModal()">Done</button></div>`);
+const act=window.cfAct; window.cfAct=(id,a)=>{
+  if(a!=='rename') return act(id,a);
+  const name=prompt('New name',state.peers.get(id).name)?.trim(); if(name) ref('commands/'+id).push({cmd:a,name:name.slice(0,40)});
+};
+$('#btn-share').setAttribute('onclick','openShareMenu()');
+$('#btn-record').insertAdjacentHTML('beforebegin','<button class="cf-btn g" title="Security and permissions" onclick="openSecurity()">🛡️ Security</button>');
+
+/* Shared stage and whiteboard */
+const stage=window.setStageMode;
+window.setStageMode=m=>{ stage(m); if(state.inCall&&mod()&&m!=='spotlight'&&m!=='screen') ref('stage').set(m); else if(state.inCall&&!mod()&&m==='whiteboard'&&perms.wb) resizeWb(); };
+const cast=broadcastRoom; broadcastRoom=m=>{
+  if(m.type==='wb'){ const r=ref('wb').push(); mine.push(r.key); r.set(m.op).catch(()=>toast('Whiteboard is locked')); }
+  else if(m.type==='wb-clear'){ if(mod()) ref('wb').remove(); } else cast(m);
+};
+const redraw=()=>{ wbHistory=Object.values(wbMap); redrawWb(); };
+window.wbUndo=()=>{ const k=mine.pop(); if(k) ref('wb/'+k).remove(); };
+window.clearWhiteboard=()=>mod()?ref('wb').remove():toast('Only hosts can clear the board');
+
+const connect=connectTransport; connectTransport=async()=>{
+  wbMap={}; mine=[]; wbHistory=[]; perms={...DEF};
+  await connect(); paint();
+  on(ref('perms'),'value',s=>{
+    perms={...DEF,...s.val()}; state.perms.wbLocked=!perms.wb; if(mod())return;
+    if(!perms.camera) state.camOff=true;
+    if(!perms.share&&state.screenSharing) stopScreenShare();
+    if(!perms.hand&&state.handRaised) hand();
+    applyMedia();
+  });
+  on(ref('stage'),'value',s=>{ if(s.val()){ stage(s.val()); if(s.val()==='grid') updateVideoGridLayout(); } });
+  on(ref('wb'),'child_added',s=>{ wbMap[s.key]=s.val(); redraw(); });
+  on(ref('wb'),'child_removed',s=>{ delete wbMap[s.key]; redraw(); });
+  on(ref('commands/'+state.peerId),'child_added',s=>{ const c=s.val();
+    if(c.cmd==='ask') toast('The host is asking you to unmute');
+    if(c.cmd==='rename'){ state.name=c.name; push(); updateVideoGridLayout(); } });
 };
 })();
   </script>
